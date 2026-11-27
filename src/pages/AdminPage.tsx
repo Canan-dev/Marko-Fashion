@@ -533,36 +533,39 @@ CREATE POLICY "Authenticated users can upload product images" ON storage.objects
     <div className="min-h-screen bg-[#FAF8F5] text-[#18181B]">
       {/* Admin Top Bar */}
       <header className="bg-[#FAF8F5] border-b border-[#E5E0D8] sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <img
               src="/images/logo.jpg"
               alt="Marko Fashion Logo"
-              className="h-9 w-auto rounded-lg object-contain border border-[#B45309]/25"
+              className="h-8 sm:h-9 w-8 sm:w-9 shrink-0 rounded-lg object-contain border border-[#B45309]/25"
             />
-            <span className="font-editorial text-2xl font-semibold tracking-wide">
+            <span className="font-editorial text-lg sm:text-2xl font-semibold tracking-wide whitespace-nowrap truncate">
               Marko Fashion
             </span>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-[#B45309]/12 text-[#B45309]">
+            <span className="shrink-0 px-2 sm:px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider bg-[#B45309]/12 text-[#B45309]">
               Admin
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <span className="hidden md:inline text-xs text-[#57534E]">
               {session.user.email}
             </span>
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F2EFE9] border border-[#E5E0D8] hover:border-[#B45309] text-[#18181B] text-xs font-semibold uppercase tracking-wider transition-colors"
+              title="Back to Store"
+              aria-label="Back to Store"
+              className="inline-flex items-center justify-center gap-1.5 p-2 sm:px-3.5 sm:py-2 rounded-full bg-[#F2EFE9] border border-[#E5E0D8] hover:border-[#B45309] text-[#18181B] text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-colors"
             >
-              <Store className="w-3.5 h-3.5 text-[#B45309]" />
-              <span>Back to Store</span>
+              <Store className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#B45309]" />
+              <span className="hidden sm:inline">Back to Store</span>
             </Link>
             <button
               type="button"
               onClick={loadDbProducts}
               title="Refresh products"
+              aria-label="Refresh products"
               className="p-2 rounded-full bg-[#F2EFE9] border border-[#E5E0D8] hover:border-[#B45309] text-[#18181B] cursor-pointer"
             >
               <RefreshCw className={`w-4 h-4 ${loadingDb ? 'animate-spin' : ''}`} />
@@ -570,9 +573,11 @@ CREATE POLICY "Authenticated users can upload product images" ON storage.objects
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#18181B] hover:bg-[#57534E] text-[#FAF8F5] text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+              title="Log Out"
+              aria-label="Log Out"
+              className="inline-flex items-center justify-center gap-1.5 p-2 sm:px-4 sm:py-2 rounded-full bg-[#18181B] hover:bg-[#57534E] text-[#FAF8F5] text-xs font-semibold uppercase tracking-wider whitespace-nowrap transition-colors cursor-pointer"
             >
-              <LogOut className="w-3.5 h-3.5" />
+              <LogOut className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
               <span className="hidden sm:inline">Log Out</span>
             </button>
           </div>
